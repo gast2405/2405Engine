@@ -19,7 +19,7 @@ public class DefaultLayout : EditorLayout
         //topRightWindow = new EditorWindow();
         //bottomRightWindow = new EditorWindow();
 
-        topLeftWindow.Panel.Anchor(Gum.Wireframe.Anchor.TopLeft);
+        topLeftWindow.Anchor(Gum.Wireframe.Anchor.TopLeft);
         //bottomLeftWindow.Panel.Anchor(Gum.Wireframe.Anchor.BottomLeft);
         //topRightWindow.Panel.Anchor(Gum.Wireframe.Anchor.TopRight);
         //bottomRightWindow.Panel.Anchor(Gum.Wireframe.Anchor.BottomRight);

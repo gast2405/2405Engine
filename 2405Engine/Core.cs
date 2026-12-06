@@ -68,10 +68,7 @@ public class Core : Game
         Audio = new AudioController();
         RootGameNode = new GameNode("Root");
         InitializeGum();
-        EditorGui = new Panel();
-        EditorGui.Dock(Gum.Wireframe.Dock.Fill);
-        EditorGui.AddToRoot();
-        CurrentEditorLayout = new DefaultLayout();
+        InitializeEditorGUI();
         base.Initialize();
     }
 
@@ -128,6 +125,14 @@ public class Core : Game
         Gum.GumService.Default.CanvasHeight = GraphicsDevice.PresentationParameters.BackBufferHeight;
 
         Gum.GumService.Default.Renderer.Camera.Zoom = 1.0f;
+    }
+
+    private void InitializeEditorGUI()
+    {
+        EditorGui = new Panel();
+        EditorGui.Dock(Gum.Wireframe.Dock.Fill);
+        EditorGui.AddToRoot();
+        CurrentEditorLayout = new DefaultLayout(); // might add different layouts in the future
     }
 
     public void VisiualizeEditorGUI(bool enable = true)

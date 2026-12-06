@@ -1,20 +1,19 @@
 ﻿using _2405Engine.Editor.Tabs;
 using _2405Engine.Editor.UI;
+using _2405Engine;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using _2405EngineLibrary.Input;
 
 namespace _2405Engine.Editor.Windows;
-public class EditorWindow
+public class EditorWindow : EditorPanel
 {
-    public Vector2 Position { get; set; }
-    public float Height { get; set; }
-    public float Width { get; set; }
 
-    public readonly EditorPanel Panel;
+    public bool IsDraggable { get; private set; }
 
     public Panel ContentPanel { get; private set; }
 
@@ -24,18 +23,18 @@ public class EditorWindow
 
     private bool isDestroyed;
 
+    private bool isDraggin {
+        get
+        {
+            return IsDraggable && Core.Input.Mouse.IsButtonDown(MouseButton.Left) && tabMenu.InsidePanel(Core.Input.Mouse.Position); 
+        }
+    }
+
     public EditorWindow(float width = 100f, float height = 100f)
     {
         Height = height;
         Width = width;
-
-        Panel = new EditorPanel
-        {
-            X = Position.X,
-            Y = Position.Y,
-            Height = height,
-            Width = width
-        };
+        IsDraggable = true;
 
         ContentPanel = new Panel
         {
@@ -45,7 +44,7 @@ public class EditorWindow
             Height = height - 35
         };
 
-        Panel.AddChild(ContentPanel);
+        AddChild(ContentPanel);
     }
 
     public virtual void Instantiate()
@@ -54,21 +53,29 @@ public class EditorWindow
 
         tabMenu = new EditorTabMenu(TabManager);
 
-        Panel.AddChild(tabMenu.MenuPanel);
+        AddChild(tabMenu);
 
         TabManager.AddTab(new DefaultEditorTab(this));
 
         //destroys the window if all tabs are removed
         TabManager.AllTabsRemoved += Destroy; 
 
-        Core.EditorGui.AddChild(Panel);
+        Core.EditorGui.AddChild(this);
+    }
+
+    public override void Update(GameTime gameTime)
+    {
+        base.Update(gameTime);
+        if (isDraggin) {
+            Position = Core.Input.Mouse.Position;
+        }
     }
 
     public void Destroy()
     {
         if (isDestroyed) return;
         isDestroyed = true;
-        Core.EditorGui.RemoveChild(Panel);
+        Core.EditorGui.RemoveChild(this);
     }
 }
 

@@ -6,6 +6,7 @@ using Gum.GueDeriving;
 using Gum.Managers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SharpDX.Multimedia;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,6 +14,19 @@ using System.Text;
 namespace _2405Engine.Editor.UI;
 public class EditorPanel : Panel
 {
+    public Vector2 Position
+    {
+        get
+        {
+            return new Vector2(X, Y);
+        }
+        set
+        {
+            X = value.X;
+            Y = value.Y;
+        }
+    }
+
     public EditorPanel() : base()
     {
         //WidthUnits = Gum.DataTypes.DimensionUnitType.Absolute;
@@ -25,5 +39,13 @@ public class EditorPanel : Panel
         background.Dock(Gum.Wireframe.Dock.Fill);
         background.Color = new Color(100, 0, 0, 100);
         AddChild(background);
+    }
+
+    public virtual void Update(GameTime gameTime)
+    {
+        foreach (EditorPanel child in Children)
+        {
+            child.Update(gameTime);
+        }
     }
 }

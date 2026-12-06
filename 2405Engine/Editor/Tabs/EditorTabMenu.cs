@@ -7,22 +7,15 @@ using System.Collections.Generic;
 using System.Text;
 
 namespace _2405Engine.Editor.Tabs;
-public class EditorTabMenu
+public class EditorTabMenu : EditorStackPanel
 {
-    public StackPanel MenuPanel;
     private EditorTabManager tabManager;
 
     public EditorTabMenu(EditorTabManager _tabManager)
     {
         tabManager = _tabManager;
-
-        MenuPanel = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 5,
-            //Width = 400,
-            //Height = 35
-        };
+        Orientation = Orientation.Horizontal;
+        Spacing = 5;
 
         tabManager.TabAdded += AddTabButton;
 
@@ -48,9 +41,9 @@ public class EditorTabMenu
         button.Visual.RightClick += (sender, args) =>
         {
             tabManager.RemoveTab(tab);
-            MenuPanel.RemoveChild(button);
+            RemoveChild(button);
         };
 
-        MenuPanel.AddChild(button);
+        AddChild(button);
     }
 }

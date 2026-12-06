@@ -7,10 +7,15 @@ public class MouseInfo
     public MouseState PreviousState { get; private set; }
     public MouseState CurrentState { get; private set; }
 
-    public Point Position
+    public Point PositionPoint
     {
         get => CurrentState.Position;
         set => SetPosition(value.X, value.Y);
+    }
+
+    public Vector2 Position
+    {
+        get => PositionPoint.ToVector2();
     }
     public int X
     {

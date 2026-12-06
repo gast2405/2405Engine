@@ -16,7 +16,6 @@ public class Engine : Core
     protected override void Initialize()
     {
         base.Initialize();
-        VisiualizeEditorGUI(false); //disable the editor GUI
     }
 
     protected override void LoadContent()
