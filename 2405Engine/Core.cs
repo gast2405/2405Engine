@@ -157,8 +157,8 @@ public class Core : Game
 
     public void DrawEditorGUI()
     {
-        ImGui.Begin("Demo Window");
-        ImGui.Text("Hello world!!!!");
+        ImGui.Begin("Hierarchy inspector");
+        ImGui.Text("I love marika so much, i am so crazy about her!!!!");
         ImGui.End();
     }
 }
