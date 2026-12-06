@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RollForward>Major</RollForward>
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
@@ -24,7 +25,8 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Gum.MonoGame" Version="2026.11.2.1" />
+    <PackageReference Include="Gum.MonoGame" Version="2026.12.2.1" />
+    <PackageReference Include="ImGui.NET" Version="1.91.6.1" />
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.6.1" />
     <PackageReference Include="MonoGame.Framework.WindowsDX" Version="3.8.6.1" />
@@ -32,5 +34,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2405EngineLibrary\2405EngineLibrary.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Deprecated\**\*.cs" />
   </ItemGroup>
 </Project>

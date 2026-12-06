@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.UI;
+namespace Deprecated;
 public class EditorButton : Button
 {
     public EditorButton() : base()

@@ -4,12 +4,13 @@ using _2405EngineLibrary;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
-using System;
 using Gum.Forms;
 //using Gum.Themes.Editor;
-using _2405Engine.Editor.Layouts;
+using ImGuiNET;
+using ImGuiNET.SampleProgram.XNA;
 
 
 public class Core : Game
@@ -35,9 +36,9 @@ public class Core : Game
 
     public static GameNode RootGameNode { get; private set; }
 
-    public static EditorLayout CurrentEditorLayout { get; private set; }
+    public static ImGuiRenderer ImGuiRenderer { get; private set; }
 
-    public static Panel EditorGui { get; private set; }
+    public static bool IsEditorGuiVisible { get; set; }
 
     public Core(string title, int width, int height, bool fullScreen)
     {
@@ -68,7 +69,7 @@ public class Core : Game
         Audio = new AudioController();
         RootGameNode = new GameNode("Root");
         InitializeGum();
-        InitializeEditorGUI();
+        InitializeImGui();
         base.Initialize();
     }
 
@@ -98,9 +99,22 @@ public class Core : Game
 
     protected override void Draw(GameTime gameTime)
     {
+        // SCREEN CLEAR
         GraphicsDevice.Clear(Color.Black);
+
+        // SPRITEBATCH
         RootGameNode.Draw(SpriteBatch, gameTime);
+        
+        // GUM
         Gum.GumService.Default.Draw();
+
+        // IMGUI
+        Core.ImGuiRenderer.BeforeLayout(gameTime);
+        if (IsEditorGuiVisible) DrawEditorGUI();
+        Core.ImGuiRenderer.AfterLayout();
+
+
+
         base.Draw(gameTime);
     }
 
@@ -127,16 +141,24 @@ public class Core : Game
         Gum.GumService.Default.Renderer.Camera.Zoom = 1.0f;
     }
 
-    private void InitializeEditorGUI()
+    private void InitializeImGui()
     {
-        EditorGui = new Panel();
-        EditorGui.Dock(Gum.Wireframe.Dock.Fill);
-        EditorGui.AddToRoot();
-        CurrentEditorLayout = new DefaultLayout(); // might add different layouts in the future
+        ImGuiRenderer = new ImGuiRenderer(this);
+        ImGuiRenderer.RebuildFontAtlas();
     }
 
-    public void VisiualizeEditorGUI(bool enable = true)
+    //private void InitializeEditorGUI()
+    //{
+    //    EditorGui = new Panel();
+    //    EditorGui.Dock(Gum.Wireframe.Dock.Fill);
+    //    EditorGui.AddToRoot();
+    //    CurrentEditorLayout = new DefaultLayout(); // might add different layouts in the future
+    //}
+
+    public void DrawEditorGUI()
     {
-        EditorGui.IsVisible = enable;
+        ImGui.Begin("Demo Window");
+        ImGui.Text("Hello world!");
+        ImGui.End();
     }
 }

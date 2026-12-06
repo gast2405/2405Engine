@@ -1,7 +1,7 @@
 ﻿using _2405Engine.Editor.Layouts;
-using _2405Engine.Editor.Windows;
+using Deprecated.Windows;
 using Gum.Forms.Controls;
-namespace _2405Engine.Editor.Tabs;
+namespace Deprecated.Tabs;
 public class InspectorTab : EditorTab
 {
     public InspectorTab(EditorWindow ownerWindow) : base(ownerWindow)

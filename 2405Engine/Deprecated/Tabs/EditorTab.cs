@@ -1,5 +1,4 @@
-﻿using _2405Engine.Editor.UI;
-using _2405Engine.Editor.Windows;
+﻿using Deprecated.Windows;
 using Gum.Forms.Controls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -8,7 +7,7 @@ using System.CodeDom;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.Tabs;
+namespace Deprecated.Tabs;
 
 public class EditorTab
 {

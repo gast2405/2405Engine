@@ -11,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.UI;
+namespace Deprecated;
 public class EditorPanel : Panel
 {
     public Vector2 Position

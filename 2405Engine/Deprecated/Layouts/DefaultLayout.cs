@@ -1,11 +1,11 @@
 ﻿using _2405Engine.Editor.Tabs;
-using _2405Engine.Editor.Windows;
+using Deprecated.Windows;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.Layouts;
+namespace Deprecated.Layouts;
 public class DefaultLayout : EditorLayout
 {
     private EditorWindow topLeftWindow;

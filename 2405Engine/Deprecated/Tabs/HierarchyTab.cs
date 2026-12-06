@@ -5,9 +5,9 @@ using System.Collections.Generic;
 using System.Text;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
-using _2405Engine.Editor.Windows;
+using Deprecated.Windows;
 
-namespace _2405Engine.Editor.Tabs;
+namespace Deprecated.Tabs;
 
 public class HierarchyTab : EditorTab
 {

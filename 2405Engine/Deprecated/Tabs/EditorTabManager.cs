@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.Tabs;
+namespace Deprecated.Tabs;
 public class EditorTabManager
 {
     public List<EditorTab> Tabs = new List<EditorTab> { };

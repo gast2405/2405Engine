@@ -30,7 +30,7 @@ public class Engine : Core
 
         if (Input.Keyboard.WasKeyJustPressed(Keys.OemTilde))
         {
-            VisiualizeEditorGUI(!Core.EditorGui.IsVisible);
+            IsEditorGuiVisible = !IsEditorGuiVisible;
         }
     }
 

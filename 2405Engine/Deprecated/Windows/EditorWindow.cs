@@ -1,15 +1,14 @@
-﻿using _2405Engine.Editor.Tabs;
-using _2405Engine.Editor.UI;
-using _2405Engine;
-using Gum.Forms.Controls;
+﻿using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using _2405EngineLibrary.Input;
+using Deprecated;
+using Deprecated.Tabs;
 
-namespace _2405Engine.Editor.Windows;
+namespace Deprecated.Windows;
 public class EditorWindow : EditorPanel
 {
 

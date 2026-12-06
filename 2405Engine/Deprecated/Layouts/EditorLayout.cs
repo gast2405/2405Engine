@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.Layouts;
+namespace Deprecated.Layouts;
 public class EditorLayout
 {
 

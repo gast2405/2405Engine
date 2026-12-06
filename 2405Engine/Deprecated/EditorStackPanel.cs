@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2405Engine.Editor.UI;
+namespace Deprecated;
 public class EditorStackPanel: StackPanel
 {
     public Vector2 TopLeft 

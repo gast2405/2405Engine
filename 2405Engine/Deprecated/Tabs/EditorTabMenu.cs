@@ -1,12 +1,12 @@
-﻿using _2405Engine.Editor.UI;
-using _2405Engine.Editor.Windows;
+﻿using _2405Engine.Editor.Windows;
 using _2405EngineLibrary.Input;
 using Gum.Forms.Controls;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Deprecated;
 
-namespace _2405Engine.Editor.Tabs;
+namespace Deprecated.Tabs;
 public class EditorTabMenu : EditorStackPanel
 {
     private EditorTabManager tabManager;
