@@ -1,5 +1,6 @@
 ﻿using _2405EngineLibrary;
 using _2405EngineLibrary.Audio;
+using _2405EngineLibrary.Editor.Windows;
 using _2405EngineLibrary.Input;
 using Gum.Forms;
 using Gum.Forms.Controls;
@@ -41,6 +42,8 @@ public class Core : Game
 
     public static bool IsEditorGuiVisible { get; set; }
 
+    public static List<EditorWindow> EditorWindows { get; set; } = new();
+
     public Core(string title, int width, int height, bool fullScreen)
     {
         if (s_instance != null)
@@ -71,6 +74,7 @@ public class Core : Game
         RootGameNode = new GameNode("Root");
         InitializeGum();
         InitializeImGui();
+        InitializeEditorGUI();
         base.Initialize();
     }
 
@@ -159,30 +163,15 @@ public class Core : Game
     
     private void InitializeEditorGUI()
     {
-
+        EditorWindows.Add(new HierarchyWindow("Main hierarchy", RootGameNode));
     }
     
     private void DrawEditorGUI()
     {
-        ImGui.Begin("Hierarchy");
-
-        DrawHierarchyGUI(RootGameNode);
-
-        ImGui.End();
-    }
-
-    private void DrawHierarchyGUI(GameNode rootGameNode) //loop through hierarchy
-    {
-        ImGuiTreeNodeFlags flag = ImGuiTreeNodeFlags.DefaultOpen;
-        List<GameNode> children = rootGameNode.Children;
-        if (children.Count == 0) flag = ImGuiTreeNodeFlags.Leaf;
-        if (ImGui.TreeNodeEx(rootGameNode.Name, flag))
+        foreach (EditorWindow window in EditorWindows)
         {
-            foreach (GameNode child in children)
-            {
-                DrawHierarchyGUI(child);
-            }
-            ImGui.TreePop();
+            window.draw();
         }
     }
+
 }

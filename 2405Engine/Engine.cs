@@ -1,4 +1,5 @@
 ﻿using _2405EngineLibrary;
+using _2405EngineLibrary.Editor.Windows;
 using _2405EngineLibrary.GameNodes;
 using _2405EngineLibrary.Graphics;
 using _2405EngineLibrary.Input;
@@ -37,7 +38,7 @@ public class Engine : Core
         playerSpr.Name = "player sprite node";
         player.AddChild(playerSpr);
 
-        player.Transform.Position = new Vector2(10, 10);
+        Core.EditorWindows.Add(new HierarchyWindow(player));
 
     }
 
