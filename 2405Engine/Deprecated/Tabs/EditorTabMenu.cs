@@ -40,6 +40,7 @@ public class EditorTabMenu : EditorStackPanel
         // right click
         button.Visual.RightClick += (sender, args) =>
         {
+            //button.Click = null;
             tabManager.RemoveTab(tab);
             RemoveChild(button);
         };

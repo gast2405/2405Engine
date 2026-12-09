@@ -1,16 +1,17 @@
-﻿using _2405EngineLibrary.Audio;
+﻿using _2405EngineLibrary;
+using _2405EngineLibrary.Audio;
 using _2405EngineLibrary.Input;
-using _2405EngineLibrary;
+using Gum.Forms;
+using Gum.Forms.Controls;
+using Gum.GueDeriving;
+//using Gum.Themes.Editor;
+using ImGuiNET;
+using ImGuiNET.SampleProgram.XNA;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using Gum.Forms.Controls;
-using Gum.GueDeriving;
-using Gum.Forms;
-//using Gum.Themes.Editor;
-using ImGuiNET;
-using ImGuiNET.SampleProgram.XNA;
+using System.Collections.Generic;
 
 
 public class Core : Game
@@ -155,10 +156,33 @@ public class Core : Game
     //    CurrentEditorLayout = new DefaultLayout(); // might add different layouts in the future
     //}
 
-    public void DrawEditorGUI()
+    
+    private void InitializeEditorGUI()
     {
-        ImGui.Begin("Hierarchy inspector");
-        ImGui.Text("I love marika so much, i am so crazy about her!!!!");
+
+    }
+    
+    private void DrawEditorGUI()
+    {
+        ImGui.Begin("Hierarchy");
+
+        DrawHierarchyGUI(RootGameNode);
+
         ImGui.End();
+    }
+
+    private void DrawHierarchyGUI(GameNode rootGameNode) //loop through hierarchy
+    {
+        ImGuiTreeNodeFlags flag = ImGuiTreeNodeFlags.DefaultOpen;
+        List<GameNode> children = rootGameNode.Children;
+        if (children.Count == 0) flag = ImGuiTreeNodeFlags.Leaf;
+        if (ImGui.TreeNodeEx(rootGameNode.Name, flag))
+        {
+            foreach (GameNode child in children)
+            {
+                DrawHierarchyGUI(child);
+            }
+            ImGui.TreePop();
+        }
     }
 }

@@ -1,5 +1,9 @@
-﻿using _2405EngineLibrary.Input;
+﻿using _2405EngineLibrary;
+using _2405EngineLibrary.GameNodes;
+using _2405EngineLibrary.Graphics;
+using _2405EngineLibrary.Input;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Diagnostics;
@@ -8,6 +12,9 @@ using System.Diagnostics;
 namespace _2405Engine;
 public class Engine : Core
 {
+    GameNode2D player;
+    Sprite playerSpr;
+
     public Engine() : base("_2405Engine", 1920, 1080, false)
     {
         
@@ -22,6 +29,16 @@ public class Engine : Core
     {
         base.LoadContent();
 
+        player = new GameNode2D("Player");
+        RootGameNode.AddChild(player);
+
+        TextureRegion textureRegion = new TextureRegion(Content.Load<Texture2D>("images/logo"), 0, 0, 128, 128);
+        playerSpr = new Sprite(textureRegion);
+        playerSpr.Name = "player sprite node";
+        player.AddChild(playerSpr);
+
+        player.Transform.Position = new Vector2(10, 10);
+
     }
 
     protected override void Update(GameTime gameTime)
@@ -32,6 +49,8 @@ public class Engine : Core
         {
             IsEditorGuiVisible = !IsEditorGuiVisible;
         }
+
+        player.Transform.Position = new Vector2(player.Transform.Position.X+1, player.Transform.Position.Y+1);
     }
 
 }
