@@ -4,18 +4,24 @@ using _2405EngineLibrary;
 namespace _2405EngineLibrary.Editor.Windows;
 public class HierarchyWindow : EditorWindow
 {
+    public Action<GameNode> OnDifferentNodeSelected;
     private readonly GameNode rootGameNode;
+    private GameNode selectedNode = null;
+    private InspectorWindow inspector = null;
+    private Action<EditorWindow> OnCreateCallbackInspector;
 
-    public HierarchyWindow(GameNode _rootGameNode): base()
+    public HierarchyWindow(GameNode _rootGameNode, Action<EditorWindow> onCreateCallbackInspector = null) : base()
     {
         Name = _rootGameNode.Name + " Hierarchy";
         rootGameNode = _rootGameNode;
+        OnCreateCallbackInspector = onCreateCallbackInspector;
     }
 
-    public HierarchyWindow(string windowName, GameNode _rootGameNode): base()
+    public HierarchyWindow(string windowName, GameNode _rootGameNode, Action<EditorWindow> onCreateCallbackInspector = null) : base()
     {
         Name = windowName;
         rootGameNode = _rootGameNode;
+        OnCreateCallbackInspector = onCreateCallbackInspector;
     }
 
     public override void draw()
@@ -40,7 +46,26 @@ public class HierarchyWindow : EditorWindow
             {
                 DrawHierarchyGUI(child);
             }
+
+            if (ImGui.IsItemClicked())
+            {
+                if (selectedNode != rootGameNode)
+                {
+                    selectedNode = rootGameNode;
+
+                    if (inspector == null) CreateInspector();
+
+                    OnDifferentNodeSelected?.Invoke(selectedNode);
+                }
+            }
+            
             ImGui.TreePop();
         }
+    }
+
+    private void CreateInspector()
+    {
+        inspector = new InspectorWindow(this);
+        OnCreateCallbackInspector?.Invoke(inspector);
     }
 }

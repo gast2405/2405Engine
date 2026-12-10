@@ -44,6 +44,8 @@ public class Core : Game
 
     public static List<EditorWindow> EditorWindows { get; set; } = new();
 
+    public static Action<EditorWindow> OnCreateWindow { get; set; }
+
     public Core(string title, int width, int height, bool fullScreen)
     {
         if (s_instance != null)
@@ -163,15 +165,20 @@ public class Core : Game
     
     private void InitializeEditorGUI()
     {
-        EditorWindows.Add(new HierarchyWindow("Main hierarchy", RootGameNode));
+        EditorWindows.Add(new HierarchyWindow("Main hierarchy", RootGameNode, CreateEditorWindow));
     }
     
     private void DrawEditorGUI()
     {
-        foreach (EditorWindow window in EditorWindows)
+        for (int i = EditorWindows.Count -1; i >= 0; i--)
         {
-            window.draw();
+            EditorWindows[i].draw();
         }
+    }
+
+    public void CreateEditorWindow(EditorWindow editorWindow)
+    {
+        EditorWindows.Add(editorWindow);
     }
 
 }

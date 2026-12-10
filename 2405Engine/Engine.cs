@@ -16,6 +16,8 @@ public class Engine : Core
     GameNode2D player;
     Sprite playerSpr;
 
+    GameNode2D player2;
+
     public Engine() : base("_2405Engine", 1920, 1080, false)
     {
         
@@ -37,8 +39,14 @@ public class Engine : Core
         playerSpr = new Sprite(textureRegion);
         playerSpr.Name = "player sprite node";
         player.AddChild(playerSpr);
+        player.Transform.Scale = new Vector2(10, 10);
 
-        Core.EditorWindows.Add(new HierarchyWindow(player));
+        CreateEditorWindow(new HierarchyWindow(player, CreateEditorWindow));
+
+
+        player2 = new GameNode2D();
+
+        Core.RootGameNode.AddChild(player2);
 
     }
 
