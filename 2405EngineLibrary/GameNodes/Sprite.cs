@@ -1,4 +1,5 @@
-﻿using _2405EngineLibrary.Graphics;
+﻿using _2405EngineLibrary.Editor.InspectorAttributes;
+using _2405EngineLibrary.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -10,12 +11,15 @@ public class Sprite : GameNode2D
 
     public SamplerState SamplerState { get; set; } = SamplerState.PointClamp;
 
+    [InspectorField("Color")]
     public Color Color { get; set; } = Color.White;
 
+    [InspectorField("Origin")]
     public Vector2 Origin { get; set; } = Vector2.Zero;
 
     public SpriteEffects Effects { get; set; } = SpriteEffects.None;
 
+    [InspectorField("Layer Depth")]
     public float LayerDepth { get; set; } = 0.0f;
 
     public float Width => Region.Width * Transform.Scale.X;

@@ -42,11 +42,6 @@ public class HierarchyWindow : EditorWindow
         if (children.Count == 0) flag = ImGuiTreeNodeFlags.Leaf;
         if (ImGui.TreeNodeEx(rootGameNode.Name, flag))
         {
-            foreach (GameNode child in children)
-            {
-                DrawHierarchyGUI(child);
-            }
-
             if (ImGui.IsItemClicked())
             {
                 if (selectedNode != rootGameNode)
@@ -57,6 +52,11 @@ public class HierarchyWindow : EditorWindow
 
                     OnDifferentNodeSelected?.Invoke(selectedNode);
                 }
+            }
+
+            foreach (GameNode child in children)
+            {
+                DrawHierarchyGUI(child);
             }
             
             ImGui.TreePop();

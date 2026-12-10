@@ -1,12 +1,19 @@
-﻿using Microsoft.Xna.Framework;
+﻿using _2405EngineLibrary.Editor.InspectorAttributes;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace _2405EngineLibrary;
 public class Transform2D : Transform
 {
+    [InspectorField("Position")]
     public Vector2 Position { get; set; } = Vector2.Zero;
-    public Vector2 Scale { get; set; } = Vector2.One;
+
+    [InspectorField("Rotation")]
     public float Rotation { get; set; } = 0f;
+
+    [InspectorField("Scale")]
+    public Vector2 Scale { get; set; } = Vector2.One;
+
     public Vector2 GlobalPosition => Vector2.Transform(Vector2.Zero, GlobalMatrix);
     public Vector2 GlobalScale 
     {
