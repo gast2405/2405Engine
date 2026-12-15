@@ -35,11 +35,10 @@ public class Engine : Core
         player = new GameNode2D("Player");
         RootGameNode.AddChild(player);
 
-        TextureRegion textureRegion = new TextureRegion(Content.Load<Texture2D>("images/logo"), 0, 0, 128, 128);
+        TextureRegion textureRegion = new TextureRegion(Content.Load<Texture2D>("images/logo"), 0, 0, 256, 256);
         playerSpr = new Sprite(textureRegion);
         playerSpr.Name = "player sprite node";
         player.AddChild(playerSpr);
-        player.Transform.Scale = new Vector2(10, 10);
 
         CreateEditorWindow(new HierarchyWindow(player, CreateEditorWindow));
 

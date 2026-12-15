@@ -4,6 +4,7 @@ public class CollisionShape : GameNode2D
 {
     public Circle Shape { get; set; }
     public bool IsTrigger { get; set; } = false;
+    
     public CollisionShape()
     {
         Shape = new Circle();

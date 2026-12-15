@@ -49,5 +49,4 @@ public readonly struct Circle : IEquatable<Circle>
     public static bool operator ==(Circle lhs, Circle rhs) => lhs.Equals(rhs);
 
     public static bool operator !=(Circle lhs, Circle rhs) => !lhs.Equals(rhs);
-
 }
