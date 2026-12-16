@@ -37,11 +37,9 @@ public class Engine : Core
 
         CreateEditorWindow(new HierarchyWindow(player, CreateEditorWindow));
 
-
         player2 = new GameNode2D();
 
         Core.RootGameNode.AddChild(player2);
-
     }
 
     protected override void Update(GameTime gameTime)
@@ -53,6 +51,6 @@ public class Engine : Core
             IsEditorGuiVisible = !IsEditorGuiVisible;
         }
 
-        player.Transform.Position = new Vector2(player.Transform.Position.X+1, player.Transform.Position.Y+1);
+        player.Transform.Position = new Vector2(player.Transform.Position.X + 1, player.Transform.Position.Y + 1);
     }
 }

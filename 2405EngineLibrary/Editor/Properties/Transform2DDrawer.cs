@@ -1,10 +1,7 @@
 ﻿using _2405EngineLibrary.Util;
 using ImGuiNET;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using System.Reflection;
-using System.Text;
 
 namespace _2405EngineLibrary.Editor.Properties;
 public class Transform2DDrawer: PropertyDrawer

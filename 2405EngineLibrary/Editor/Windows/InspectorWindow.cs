@@ -1,11 +1,7 @@
 ﻿using _2405EngineLibrary.Editor.InspectorAttributes;
 using _2405EngineLibrary.Editor.Properties;
-using _2405EngineLibrary.Util;
 using ImGuiNET;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace _2405EngineLibrary.Editor.Windows;
 public class InspectorWindow: EditorWindow
@@ -47,7 +43,12 @@ public class InspectorWindow: EditorWindow
     /// <summary>
     /// basically pakt alle properties van de target met de InspectorFieldAttribute, checkt de type and displayed met imgui
     /// currently supports: FLOAT, INT, BOOL, STRING, VECTOR2, VECTOR3, VECTOR4, COLOR, ENUM.
+    /// 
+    /// 
+    /// Feedback van valentijn:
+    /// Is slimmer om hier een handler voor te maken, deze class hoort niks te weten van variable types dus ik ga hier individuele classes van maken.
     /// </summary>
+    //TODO: verwerk feedback van valentijn
     private void DrawInspectorFields(object target)
     {
         var properties = target.GetType().GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
