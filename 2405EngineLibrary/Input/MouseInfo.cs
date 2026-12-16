@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 
 namespace _2405EngineLibrary.Input;
+
 public class MouseInfo
 {
     public MouseState PreviousState { get; private set; }
@@ -12,7 +13,6 @@ public class MouseInfo
         get => CurrentState.Position;
         set => SetPosition(value.X, value.Y);
     }
-
     public Vector2 Position
     {
         get => PositionPoint.ToVector2();

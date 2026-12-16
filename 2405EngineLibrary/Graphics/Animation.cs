@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace _2405EngineLibrary.Graphics;
+﻿namespace _2405EngineLibrary.Graphics;
 public class Animation
 {
     public List<TextureRegion> Frames { get; set; }
-
     public TimeSpan Delay { get; set; }
 
     public Animation()
@@ -19,6 +15,5 @@ public class Animation
         Frames = frames;
         Delay = delay;
     }
-
 }
 

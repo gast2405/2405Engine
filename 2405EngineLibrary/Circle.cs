@@ -27,12 +27,14 @@ public readonly struct Circle : IEquatable<Circle>
         Y = y;
         Radius = radius;
     }
+
     public Circle(Point location, int radius)
     {
         X = location.X;
         Y = location.Y;
         Radius = radius;
     }
+
     public bool Intersects(Circle other)
     {
         int radiiSquared = (this.Radius + other.Radius) * (this.Radius + other.Radius);

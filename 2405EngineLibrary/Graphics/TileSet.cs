@@ -8,6 +8,7 @@ public class Tileset
     public int Columns { get; }
     public int Rows { get; }
     public int Count { get; }
+
     public Tileset(TextureRegion textureRegion, int tileWidth, int tileHeight)
     {
         TileWidth = tileWidth;
@@ -34,5 +35,4 @@ public class Tileset
         int index = row * Columns + column;
         return GetTile(index);
     }
-
 }

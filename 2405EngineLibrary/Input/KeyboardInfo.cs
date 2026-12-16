@@ -1,8 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
 
 namespace _2405EngineLibrary.Input;
+
 public class KeyboardInfo
 {
     public KeyboardState PreviousState { get; private set; }

@@ -5,11 +5,11 @@ using Microsoft.Xna.Framework.Graphics;
 namespace _2405EngineLibrary;
 public class GameNode
 {
-    [InspectorField("Name")]
-    public string Name { get; set; }
+    [InspectorField("Name")] public string Name { get; set; }
+    
     public GameNode Parent { get; private set; }
     public List<GameNode> Children { get; } = new();
-
+    
     public GameNode(String name = "GameNode")
     {
         Name = name;
@@ -44,5 +44,4 @@ public class GameNode
             child.Draw(spriteBatch, gameTime);
         }
     }
-
 }

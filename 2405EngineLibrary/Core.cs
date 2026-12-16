@@ -18,15 +18,11 @@ using System.Collections.Generic;
 public class Core : Game
 {
     internal static Core s_instance;
-
     public static Core Instance => s_instance;
 
     public static GraphicsDeviceManager Graphics { get; private set; }
-
     public static new GraphicsDevice GraphicsDevice { get; private set; }
-
     public static SpriteBatch SpriteBatch { get; private set; }
-
     public static new ContentManager Content { get; private set; }
 
     public static InputManager Input { get; private set; }
@@ -39,9 +35,7 @@ public class Core : Game
     public static GameNode RootGameNode { get; private set; }
 
     public static ImGuiRenderer ImGuiRenderer { get; private set; }
-
     public static bool IsEditorGuiVisible { get; set; }
-
     public static List<EditorWindow> EditorWindows { get; set; } = new();
 
     public static Action<EditorWindow> OnCreateWindow { get; set; }
@@ -154,14 +148,6 @@ public class Core : Game
         ImGuiRenderer.RebuildFontAtlas();
     }
 
-    //private void InitializeEditorGUI()
-    //{
-    //    EditorGui = new Panel();
-    //    EditorGui.Dock(Gum.Wireframe.Dock.Fill);
-    //    EditorGui.AddToRoot();
-    //    CurrentEditorLayout = new DefaultLayout(); // might add different layouts in the future
-    //}
-
     
     private void InitializeEditorGUI()
     {
@@ -180,5 +166,4 @@ public class Core : Game
     {
         EditorWindows.Add(editorWindow);
     }
-
 }

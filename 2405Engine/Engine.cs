@@ -2,20 +2,15 @@
 using _2405EngineLibrary.Editor.Windows;
 using _2405EngineLibrary.GameNodes;
 using _2405EngineLibrary.Graphics;
-using _2405EngineLibrary.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Diagnostics;
-
 
 namespace _2405Engine;
 public class Engine : Core
 {
     GameNode2D player;
     Sprite playerSpr;
-
     GameNode2D player2;
 
     public Engine() : base("_2405Engine", 1920, 1080, false)
@@ -60,5 +55,4 @@ public class Engine : Core
 
         player.Transform.Position = new Vector2(player.Transform.Position.X+1, player.Transform.Position.Y+1);
     }
-
 }

@@ -5,17 +5,13 @@ using Microsoft.Xna.Framework.Graphics;
 namespace _2405EngineLibrary;
 public class Transform2D : Transform
 {
-    [InspectorField("Position")]
-    public Vector2 Position { get; set; } = Vector2.Zero;
-
-    [InspectorField("Rotation")]
-    public float Rotation { get; set; } = 0f;
-
-    [InspectorField("Scale")]
-    public Vector2 Scale { get; set; } = Vector2.One;
+    public Transform2D Parent { get; set; }
+    [InspectorField("Position")] public Vector2 Position { get; set; } = Vector2.Zero;
+    [InspectorField("Rotation")] public float Rotation { get; set; } = 0f;
+    [InspectorField("Scale")] public Vector2 Scale { get; set; } = Vector2.One;
 
     public Vector2 GlobalPosition => Vector2.Transform(Vector2.Zero, GlobalMatrix);
-    public Vector2 GlobalScale 
+    public Vector2 GlobalScale
     {
         get
         {
@@ -32,8 +28,6 @@ public class Transform2D : Transform
             return MathF.Atan2(GlobalMatrix.M12, GlobalMatrix.M11); 
         }
     }
-    public Transform2D Parent { get; set; }
-
     public Matrix LocalMatrix 
     { 
         get
@@ -44,7 +38,6 @@ public class Transform2D : Transform
                 Matrix.CreateTranslation(Position.X, Position.Y, 0f);
         }
     }
-
     public Matrix GlobalMatrix
     {
         get
@@ -54,9 +47,8 @@ public class Transform2D : Transform
         }
     }
 
-    public Transform2D(GameNode owner) : base(owner)
+    public Transform2D(GameNode owner) : base(owner) 
     {
 
     }
-
 }

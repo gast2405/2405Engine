@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Xml;
+﻿using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -44,6 +42,7 @@ public class Tilemap
     {
         return _tileset.GetTile(_tiles[index]);
     }
+
     public TextureRegion GetTile(int column, int row)
     {
         int index = row * Columns + column;
@@ -64,6 +63,7 @@ public class Tilemap
             tile.Draw(spriteBatch, position, Color.White, 0.0f, Vector2.Zero, Scale, SpriteEffects.None, 1.0f);
         }
     }
+
     public static Tilemap FromFile(ContentManager content, string filename)
     {
         string filePath = Path.Combine(content.RootDirectory, filename);
@@ -159,5 +159,3 @@ public class Tilemap
         }
     }
 }
-
-

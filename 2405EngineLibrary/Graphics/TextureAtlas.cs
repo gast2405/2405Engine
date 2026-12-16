@@ -2,9 +2,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -12,10 +9,9 @@ namespace _2405EngineLibrary.Graphics;
 
 public class TextureAtlas
 {
-    private Dictionary<string, TextureRegion> _regions;
-
     public Texture2D Texture { get; set; }
 
+    private Dictionary<string, TextureRegion> _regions;
     private Dictionary<string, Animation> _animations;
 
     public TextureAtlas()
@@ -30,7 +26,6 @@ public class TextureAtlas
         _regions = new Dictionary<string, TextureRegion>();
         _animations = new Dictionary<string, Animation>();
     }
-
 
     public TextureRegion AddRegion(string name, int x, int y, int width, int height)
     {
@@ -117,7 +112,6 @@ public class TextureAtlas
                         atlas.AddAnimation(name, animation);
                     }
                 }
-
                 return atlas;
             }
         }
@@ -149,5 +143,4 @@ public class TextureAtlas
     {
         return _animations.Remove(animationName);
     }
-
 }
